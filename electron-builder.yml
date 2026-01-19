@@ -16,17 +16,9 @@ asarUnpack:
 win:
   executableName: FrameIt
   target:
-    - target: nsis
-      arch:
-        - x64
     - target: portable
       arch:
         - x64
-nsis:
-  artifactName: ${name}-${version}-setup.${ext}
-  shortcutName: ${productName}
-  uninstallDisplayName: ${productName}
-  createDesktopShortcut: always
 portable:
   artifactName: ${name}-${version}-portable.${ext}
 npmRebuild: true
