@@ -39,7 +39,8 @@ onMounted(async () => {
 const handleFilesSelected = async (paths: string[]) => {
   const newImages: ImageItem[] = paths.map((path) => ({
     path,
-    name: path.split('/').pop() || path,
+    // Handle both Unix (/) and Windows (\) path separators
+    name: path.split(/[/\\]/).pop() || path,
     preview: null,
     loading: true,
     error: null

@@ -25,8 +25,15 @@ const handleDrop = (e: DragEvent) => {
   if (files && files.length > 0) {
     const paths = Array.from(files)
       .filter((f) => f.type.startsWith('image/'))
-      .map((f) => window.api.getPathForFile(f))
-      .filter((path) => path) // Filter out empty paths
+      .map((f) => {
+        // Electron adds 'path' property to File objects when dragged from filesystem
+        // This is more reliable than webUtils.getPathForFile() on Windows
+        const filePath = (f as File & { path?: string }).path
+        if (filePath) return filePath
+        // Fallback to webUtils.getPathForFile()
+        return window.api.getPathForFile(f)
+      })
+      .filter((path) => path && path.length > 0) // Filter out empty paths
 
     if (paths.length > 0) {
       emit('files-selected', paths)

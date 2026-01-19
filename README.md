@@ -1,14 +1,17 @@
-# O-AI
+# FrameIt
 
-A modern desktop application built with Electron, Vue 3, and TypeScript.
+A desktop application to frame your product images with perfect padding. Built with Electron, Vue 3, and TypeScript.
 
 ## Features
 
-- Modern UI with Vue 3 and Tailwind CSS
-- Terminal integration with xterm.js
+- Drag & drop or browse to select images
+- Multiple frame sizes with customizable padding
+- Background color selection (transparent, white, or custom colors)
+- AI-powered automatic background removal
+- Batch processing for multiple images
+- Real-time preview
+- Export to PNG format
 - Cross-platform support (macOS, Windows, Linux)
-- Auto-update support
-- TypeScript for type safety
 
 ## Tech Stack
 
@@ -17,9 +20,8 @@ A modern desktop application built with Electron, Vue 3, and TypeScript.
 - **TypeScript** - Type-safe JavaScript
 - **Vite** - Next generation build tool
 - **Tailwind CSS** - Utility-first CSS framework
-- **xterm.js** - Terminal emulator
-- **Pinia** - Vue state management
-- **electron-updater** - Auto-update functionality
+- **Sharp** - High-performance image processing
+- **@imgly/background-removal-node** - AI background removal
 
 ## Development
 
@@ -53,17 +55,14 @@ pnpm build:win
 pnpm build:linux
 ```
 
-## Publishing Updates
+## Usage
 
-Build and publish to GitHub Releases with auto-update:
-
-```bash
-# Set GitHub token
-export GH_TOKEN="your_github_token"
-
-# Build and publish
-pnpm publish:mac
-```
+1. **Select Images**: Drag & drop images into the app or click to browse
+2. **Choose Frame**: Select a frame size from the available options
+3. **Set Background**: Choose transparent, white, or a custom background color
+4. **Remove Background**: Toggle AI background removal (optional)
+5. **Preview**: View real-time preview of your framed images
+6. **Export**: Select output folder and export all images
 
 ## Recommended IDE Setup
 
