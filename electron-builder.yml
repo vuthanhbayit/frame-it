@@ -13,6 +13,8 @@ asarUnpack:
   - resources/**
   - node_modules/sharp/**
   - node_modules/@img/**
+  - node_modules/@imgly/**
+  - node_modules/onnxruntime-node/**
 win:
   executableName: FrameIt
   target:

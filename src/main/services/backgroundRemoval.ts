@@ -11,13 +11,31 @@ if (!fs.existsSync(MODEL_CACHE_DIR)) {
   fs.mkdirSync(MODEL_CACHE_DIR, { recursive: true })
 }
 
+// Get the correct path to @imgly resources in production build
+function getPublicPath(): string | undefined {
+  if (app.isPackaged) {
+    // In packaged app, resources are in app.asar.unpacked
+    const unpackedPath = path.join(
+      path.dirname(app.getAppPath()),
+      'app.asar.unpacked',
+      'node_modules',
+      '@imgly',
+      'background-removal-node',
+      'dist'
+    )
+    return `file://${unpackedPath}/`
+  }
+  return undefined // Use default in development
+}
+
 const config: Config = {
   debug: false,
   model: 'medium', // 'small' | 'medium' | 'large'
   output: {
     format: 'image/png',
     quality: 1
-  }
+  },
+  publicPath: getPublicPath()
 }
 
 /**
