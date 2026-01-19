@@ -17,11 +17,7 @@
     "postinstall": "electron-builder install-app-deps",
     "build:unpack": "npm run build && electron-builder --dir",
     "build:win": "npm run build && electron-builder --win",
-    "build:mac": "npm run build && electron-builder --mac",
-    "build:all": "npm run build && electron-builder --mac --win",
-    "publish:mac": "dotenv -e .env -- npm run build && dotenv -e .env -- electron-builder --mac --publish always",
-    "publish:win": "dotenv -e .env -- npm run build && dotenv -e .env -- electron-builder --win --publish always",
-    "publish:all": "dotenv -e .env -- npm run build && dotenv -e .env -- electron-builder --mac --win --publish always"
+    "publish:win": "dotenv -e .env -- npm run build && dotenv -e .env -- electron-builder --win --publish always"
   },
   "dependencies": {
     "@electron-toolkit/preload": "^3.0.2",

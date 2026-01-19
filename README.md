@@ -45,14 +45,7 @@ pnpm dev
 ### Build
 
 ```bash
-# For macOS
-pnpm build:mac
-
-# For Windows
 pnpm build:win
-
-# For Linux
-pnpm build:linux
 ```
 
 ## Usage
