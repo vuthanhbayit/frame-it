@@ -168,7 +168,7 @@ const exportAll = async () => {
       <ImageUploader @files-selected="handleFilesSelected" />
 
       <!-- Settings -->
-      <div class="grid grid-cols-2 gap-6">
+      <div class="space-y-4">
         <FrameSelector
           v-model="selectedFrame"
           :frames="frames"

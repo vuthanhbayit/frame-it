@@ -1,6 +1,19 @@
 import sharp from 'sharp'
 import * as path from 'path'
-import { removeBackgroundFromFile } from './backgroundRemoval'
+import { removeBackgroundFromFile, removeBackgroundFromBuffer } from './backgroundRemoval'
+
+async function fetchImageBuffer(url: string): Promise<Buffer> {
+  const response = await fetch(url)
+  if (!response.ok) {
+    throw new Error(`Failed to fetch image: ${response.status} ${response.statusText}`)
+  }
+  const arrayBuffer = await response.arrayBuffer()
+  return Buffer.from(arrayBuffer)
+}
+
+function isUrl(input: string): boolean {
+  return input.startsWith('http://') || input.startsWith('https://')
+}
 
 export interface FrameConfig {
   size: number
@@ -8,8 +21,9 @@ export interface FrameConfig {
 }
 
 export const FRAMES: Record<string, FrameConfig> = {
-  frame1: { size: 512, padding: 50 },
-  frame2: { size: 512, padding: 70 }
+  frame1: { size: 512, padding: 30 },
+  frame2: { size: 512, padding: 50 },
+  frame3: { size: 512, padding: 70 }
 }
 
 export interface ProcessOptions {
@@ -74,10 +88,13 @@ export async function processImage(options: ProcessOptions): Promise<void> {
 
   const containerSize = frame.size - frame.padding * 2
 
-  // 1. Remove background if requested
-  let imageInput: Buffer | string = inputPath
-  if (shouldRemoveBg) {
-    imageInput = await removeBackgroundFromFile(inputPath)
+  // 1. Get image data (from URL or local file)
+  let imageInput: Buffer | string
+  if (isUrl(inputPath)) {
+    const buffer = await fetchImageBuffer(inputPath)
+    imageInput = shouldRemoveBg ? await removeBackgroundFromBuffer(buffer) : buffer
+  } else {
+    imageInput = shouldRemoveBg ? await removeBackgroundFromFile(inputPath) : inputPath
   }
 
   // 2. Load image and trim transparent pixels
@@ -121,10 +138,13 @@ export async function previewImage(options: PreviewOptions): Promise<string> {
 
   const containerSize = frame.size - frame.padding * 2
 
-  // 1. Remove background if requested
-  let imageInput: Buffer | string = inputPath
-  if (shouldRemoveBg) {
-    imageInput = await removeBackgroundFromFile(inputPath)
+  // 1. Get image data (from URL or local file)
+  let imageInput: Buffer | string
+  if (isUrl(inputPath)) {
+    const buffer = await fetchImageBuffer(inputPath)
+    imageInput = shouldRemoveBg ? await removeBackgroundFromBuffer(buffer) : buffer
+  } else {
+    imageInput = shouldRemoveBg ? await removeBackgroundFromFile(inputPath) : inputPath
   }
 
   // 2. Load image and trim transparent pixels
